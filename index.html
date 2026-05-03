@@ -80,24 +80,146 @@
             };
 
             const exercises = {
-                Monday: [
-                    { name: "Ring Support Hold", tag: "HOLD", description: "The fundamental starting point for all ring training. Builds tendon strength and stability.", scale: "Lower rings = Harder", categories: ["CORE", "TRICEPS", "SHOULDERS"], type: "hold", tempo: "Static Hold" },
-                    { name: "Ring Dips", tag: "", description: "Harder than bar dips. Fight to keep rings tucked in tight.", scale: "Use resistance bands", categories: ["CHEST", "TRICEPS", "SHOULDERS"], type: "reps", tempo: DEFAULT_TEMPO },
-                    { name: "Ring Push-ups", tag: "", description: "Builds chest and core stability. Focus on full range of motion.", scale: "Raise ring height to ease", categories: ["CHEST", "TRICEPS", "CORE"], type: "reps", tempo: DEFAULT_TEMPO }
-                ],
-                Tuesday: [
-                    { name: "Ring Row", tag: "", description: "Primary horizontal pull for back thickness.", scale: "Adjust body angle", categories: ["BACK", "BICEPS"], type: "reps", tempo: DEFAULT_TEMPO },
-                    { name: "Ring Pull Up", tag: "", description: "Natural wrist rotation is easier on joints.", scale: "Use band assistance", categories: ["LATS", "BICEPS"], type: "reps", tempo: DEFAULT_TEMPO },
-                    { name: "Ring Row Hold", tag: "HOLD", description: "Isometric strength at peak contraction.", scale: "Hold with bent knees to ease", categories: ["BACK", "GRIP"], type: "hold", tempo: "Static Hold" }
-                ],
-                Wednesday: [
-                    { name: "Bulgarian Split Squat", tag: "CORE LEG", description: "Elevate rear foot in one ring. High instability.", scale: "Lower ring for stability", categories: ["QUADS", "GLUTES"], type: "reps", tempo: DEFAULT_TEMPO },
-                    { name: "Ring Hamstring Curl", tag: "", description: "Lying on back, curl heels to glutes.", scale: "One leg at a time for difficulty", categories: ["HAMSTRINGS", "CORE"], type: "reps", tempo: DEFAULT_TEMPO }
-                ],
-                Sunday: [
-                    { name: "L-Sit Hold", tag: "HOLD", description: "The gold standard of core strength.", scale: "Tuck knees (Tuck L-sit)", categories: ["CORE", "HIP FLEXORS"], type: "hold", tempo: "Static Hold" },
-                    { name: "Ring Rollouts", tag: "", description: "Similar to ab-wheel but more unstable.", scale: "Shorten range of motion", categories: ["CORE", "SERRATUS"], type: "reps", tempo: DEFAULT_TEMPO }
-                ]
+               Monday: [ {
+                   name: "Ring Support Hold",
+                   tag: "HOLD",
+                   description: "The support hold is the fundamental starting point for all ring training. It builds the necessary tendon strength and shoulder stability for dips.",
+                   scale: "Lower rings = Harder (due to instability)",
+                   categories: ["CORE", "TRICEPS", "SHOULDERS"],
+                   type: "hold",
+                   tempo: "Static Hold"
+               }, {
+                   name: "Ring Dips",
+                   tag: "",
+                   description: "Significantly harder than bar dips. The rings will want to move away from you; fight to keep them tucked in tight.",
+                   scale: "Use resistance bands for assistance",
+                   categories: ["CHEST", "TRICEPS", "SHOULDERS"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Ring Archer Flys",
+                   tag: "ADVANCED",
+                   description: "An advanced chest isolation move. One arm performs a chest fly while the other remains straight or performs a push-up. This creates massive unilateral tension.",
+                   scale: "Perform on knees or raise ring height",
+                   categories: ["CHEST", "SHOULDERS", "CORE"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Ring Push-ups",
+                   tag: "",
+                   description: "Builds incredible chest and core stability. Focus on a deep range of motion and turning the rings out at the top of the rep.",
+                   scale: "Raise ring height to decrease load",
+                   categories: ["CHEST", "TRICEPS", "SHOULDERS"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Ring Pike Push-ups",
+                   tag: "",
+                   description: "A vertical pushing variation to target the shoulders. Keep your hips high to shift weight onto the deltoids.",
+                   scale: "Walk feet further back for easier angle",
+                   categories: ["SHOULDERS", "TRICEPS"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               } ],
+               Tuesday: [ {
+                   name: "Ring Row",
+                   tag: "",
+                   description: "The primary horizontal pull. It's excellent for building back thickness and preparing the elbows for heavier pulling volume.",
+                   scale: "Adjust body angle (more vertical = easier)",
+                   categories: ["BACK", "BICEPS", "CORE"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Ring Pull Up",
+                   tag: "",
+                   description: "Allowing natural wrist rotation makes this easier on the joints than bar pull-ups. Focus on pulling your chest all the way to the rings.",
+                   scale: "Use resistance band or foot assistance",
+                   categories: ["LATS", "BICEPS", "FOREARMS"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Ring Face Pull",
+                   tag: "",
+                   description: "Crucial for shoulder health and rear deltoid development. Pull the rings toward your forehead while keeping elbows high.",
+                   scale: "Step back to decrease resistance",
+                   categories: ["REAR DELTS", "UPPER BACK"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Ring Row Hold",
+                   tag: "HOLD",
+                   description: "Isometric strength at the peak of the contraction. This builds the pulling power needed for explosive movements.",
+                   scale: "Hold with knees bent to make it easier",
+                   categories: ["BACK", "BICEPS", "GRIP"],
+                   type: "hold",
+                   tempo: "Static Hold"
+               } ],
+               Wednesday: [ {
+                   name: "Bulgarian Split Squat",
+                   tag: "CORE LEG",
+                   description: "Elevate your rear foot in one ring while the front leg performs a squat. The instability of the ring forces your stabilizers to work much harder.",
+                   scale: "Lower ring height for more stability",
+                   categories: ["QUADS", "GLUTES", "STABILIZERS"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Assisted Pistol Squat",
+                   tag: "",
+                   description: "Use the rings to maintain balance while performing single-leg squats. Only pull on the rings as much as necessary.",
+                   scale: "Use more arm assistance to scale depth",
+                   categories: ["QUADS", "GLUTES", "BALANCE"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Ring Hamstring Curl",
+                   tag: "",
+                   description: "Lying on your back with heels in the rings. Lift your hips and curl your heels toward your glutes.",
+                   scale: "Perform one leg at a time for difficulty",
+                   categories: ["HAMSTRINGS", "GLUTES", "CORE"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Sissy Squat",
+                   tag: "",
+                   description: "Hold the rings for balance while leaning back and driving your knees forward to isolate the quadriceps.",
+                   scale: "Control depth carefully",
+                   categories: ["QUADS", "KNEE STABILITY"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               } ],
+               Sunday: [ {
+                   name: "Hanging Knee Lifts",
+                   tag: "",
+                   description: "Hang from the rings and bring your knees to your chest. Avoid swinging and focus on the lower abs.",
+                   scale: "Keep legs straight for L-sit raises",
+                   categories: ["ABS", "HIP FLEXORS", "GRIP"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Ring Rollouts",
+                   tag: "",
+                   description: "Similar to an ab-wheel rollout but much more unstable. Keep your core hollow and do not let your back arch.",
+                   scale: "Shorten range of motion",
+                   categories: ["CORE", "SERRATUS", "SHOULDERS"],
+                   type: "reps",
+                   tempo: DEFAULT_TEMPO
+               }, {
+                   name: "Side Planks on Rings",
+                   tag: "HOLD",
+                   description: "Place one arm on the ring and hold a side plank. The lateral instability forces the obliques to fire intensely.",
+                   scale: "Shorten strap length for stability",
+                   categories: ["OBLIQUES", "SHOULDER STRENGTH"],
+                   type: "hold",
+                   tempo: "Static Hold"
+               }, {
+                   name: "L-Sit Hold",
+                   tag: "HOLD",
+                   description: "The gold standard of core strength on rings. Press down hard into the rings and lift your legs to 90 degrees.",
+                   scale: "Tucked knees (Tuck L-sit)",
+                   categories: ["CORE", "HIP FLEXORS", "TRICEPS"],
+                   type: "hold",
+                   tempo: "Static Hold"
+               } ]
             };
 
             exercises.Thursday = exercises.Monday;
