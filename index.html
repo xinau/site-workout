@@ -70,13 +70,13 @@
             const schedule = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
             const workoutData = {
-                Monday: { type: 'PUSH', focus: 'Pick two exercises to do on push day from this table, ideally the support hold and one other exercise with reps.' },
-                Tuesday: { type: 'PULL', focus: 'Pick two exercises to do on pull day from this table, ideally the ring row hold and one other exercise with reps.' },
-                Wednesday: { type: 'LEGS', focus: 'Pick two exercises from the list below to target quads and hamstrings, ideally Bulgarian split squats and one other.' },
-                Thursday: { type: 'PUSH', focus: 'Pick two exercises to do on push day from this table, ideally the support hold and one other exercise with reps.' },
-                Friday: { type: 'PULL', focus: 'Pick two exercises to do on pull day from this table, ideally the ring row hold and one other exercise with reps.' },
-                Saturday: { type: 'LEGS', focus: 'Pick two exercises from the list below to target quads and hamstrings, ideally Bulgarian split squats and one other.' },
-                Sunday: { type: 'CORE/ABS', focus: 'Pick 3 core exercises to do and train those for 3 sets each.' }
+                Monday: { type: 'PUSH', focus: 'Pick two exercises to do on push day from this list, ideally one hold and one other exercise with reps.' },
+                Tuesday: { type: 'PULL', focus: 'Pick two exercises to do on pull day from this list, ideally one hold and one other exercise with reps.' },
+                Wednesday: { type: 'LEGS', focus: 'Pick two exercises to do on leg day from the list, ideally squats and one other.' },
+                Thursday: { type: 'PUSH', focus: 'Pick two exercises to do on push day from this list, ideally one hold and one other exercise with reps.' },
+                Friday: { type: 'PULL', focus: 'Pick two exercises to do on pull day from this list, ideally one hold and one other exercise with reps.' },
+                Saturday: { type: 'LEGS', focus: 'Pick two exercises to do on leg day from this list, ideally squats and one other.' },
+                Sunday: { type: 'CORE/ABS', focus: 'Pick three exercises to do on core day from this list, ideally one hold and one other exercise with reps.' }
             };
 
             const exercises = {
@@ -288,8 +288,8 @@
                                 </div>
                                 <div className="flex gap-4 items-start">
                                     <div className="w-1 h-12 bg-blue-600 rounded-full shrink-0"></div>
-                                    <p className="text-slate-400 text-sm leading-relaxed max-w-2xl font-medium italic">
-                                        "{currentWorkout.focus}"
+                                    <p className="text-slate-400 text-sm leading-relaxed max-w-2xl font-medium">
+                                        {currentWorkout.focus}
                                     </p>
                                 </div>
                             </div>
