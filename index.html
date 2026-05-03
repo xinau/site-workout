@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gymnastic Rings Workout Plan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM CDNs -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX transformation in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        /** * ICON COMPONENT 
+         * Since we are in a browser environment without a bundler, 
+         * we use the data-lucide attribute and let the library replace it.
+         */
+        const Icon = ({ name, size = 20, className = "" }) => {
+            useEffect(() => {
+                // This triggers the replacement of data-lucide attributes with SVGs
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, [name]); // Re-run if name changes
+
+            return (
+                <i 
+                    data-lucide={name} 
+                    className={className} 
+                    style={{ width: size, height: size, display: 'inline-block' }}
+                ></i>
+            );
+        };
+
+        /** GLOBAL CONFIGURATION */
+        const DEFAULT_TEMPO = "4-1-2-0";
+
+        const App = () => {
+            const [level, setLevel] = useState('Beginner');
+            const [activeDay, setActiveDay] = useState('Monday');
+            const [warmupOpen, setWarmupOpen] = useState(true);
+            const [cooldownOpen, setCooldownOpen] = useState(true);
+
+            // Ensure icons are created on initial load and day changes
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, [activeDay, warmupOpen, cooldownOpen]);
+
+            const levels = {
+                Beginner: { sets: "3-5", rest: "60s", reps: "8-12", hold: "40-60s" },
+                Intermediate: { sets: "4-6", rest: "50s", reps: "8-12", hold: "50-70s" },
+                Advanced: { sets: "5-8", rest: "40s", reps: "8-12", hold: "60-80s" }
+            };
+
+            const schedule = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+            const workoutData = {
+                Monday: { type: 'PUSH', focus: 'Pick two exercises to do on push day from this table, ideally the support hold and one other exercise with reps.' },
+                Tuesday: { type: 'PULL', focus: 'Pick two exercises to do on pull day from this table, ideally the ring row hold and one other exercise with reps.' },
+                Wednesday: { type: 'LEGS', focus: 'Pick two exercises from the list below to target quads and hamstrings, ideally Bulgarian split squats and one other.' },
+                Thursday: { type: 'PUSH', focus: 'Pick two exercises to do on push day from this table, ideally the support hold and one other exercise with reps.' },
+                Friday: { type: 'PULL', focus: 'Pick two exercises to do on pull day from this table, ideally the ring row hold and one other exercise with reps.' },
+                Saturday: { type: 'LEGS', focus: 'Pick two exercises from the list below to target quads and hamstrings, ideally Bulgarian split squats and one other.' },
+                Sunday: { type: 'CORE/ABS', focus: 'Pick 3 core exercises to do and train those for 3 sets each.' }
+            };
+
+            const exercises = {
+                Monday: [
+                    { name: "Ring Support Hold", tag: "HOLD", description: "The fundamental starting point for all ring training. Builds tendon strength and stability.", scale: "Lower rings = Harder", categories: ["CORE", "TRICEPS", "SHOULDERS"], type: "hold", tempo: "Static Hold" },
+                    { name: "Ring Dips", tag: "", description: "Harder than bar dips. Fight to keep rings tucked in tight.", scale: "Use resistance bands", categories: ["CHEST", "TRICEPS", "SHOULDERS"], type: "reps", tempo: DEFAULT_TEMPO },
+                    { name: "Ring Push-ups", tag: "", description: "Builds chest and core stability. Focus on full range of motion.", scale: "Raise ring height to ease", categories: ["CHEST", "TRICEPS", "CORE"], type: "reps", tempo: DEFAULT_TEMPO }
+                ],
+                Tuesday: [
+                    { name: "Ring Row", tag: "", description: "Primary horizontal pull for back thickness.", scale: "Adjust body angle", categories: ["BACK", "BICEPS"], type: "reps", tempo: DEFAULT_TEMPO },
+                    { name: "Ring Pull Up", tag: "", description: "Natural wrist rotation is easier on joints.", scale: "Use band assistance", categories: ["LATS", "BICEPS"], type: "reps", tempo: DEFAULT_TEMPO },
+                    { name: "Ring Row Hold", tag: "HOLD", description: "Isometric strength at peak contraction.", scale: "Hold with bent knees to ease", categories: ["BACK", "GRIP"], type: "hold", tempo: "Static Hold" }
+                ],
+                Wednesday: [
+                    { name: "Bulgarian Split Squat", tag: "CORE LEG", description: "Elevate rear foot in one ring. High instability.", scale: "Lower ring for stability", categories: ["QUADS", "GLUTES"], type: "reps", tempo: DEFAULT_TEMPO },
+                    { name: "Ring Hamstring Curl", tag: "", description: "Lying on back, curl heels to glutes.", scale: "One leg at a time for difficulty", categories: ["HAMSTRINGS", "CORE"], type: "reps", tempo: DEFAULT_TEMPO }
+                ],
+                Sunday: [
+                    { name: "L-Sit Hold", tag: "HOLD", description: "The gold standard of core strength.", scale: "Tuck knees (Tuck L-sit)", categories: ["CORE", "HIP FLEXORS"], type: "hold", tempo: "Static Hold" },
+                    { name: "Ring Rollouts", tag: "", description: "Similar to ab-wheel but more unstable.", scale: "Shorten range of motion", categories: ["CORE", "SERRATUS"], type: "reps", tempo: DEFAULT_TEMPO }
+                ]
+            };
+
+            exercises.Thursday = exercises.Monday;
+            exercises.Friday = exercises.Tuesday;
+            exercises.Saturday = exercises.Wednesday;
+
+            const currentWorkout = workoutData[activeDay];
+            const dayExercises = exercises[activeDay] || exercises['Monday'];
+
+            return (
+                <div className="min-h-screen bg-white text-slate-900 font-sans p-4 md:p-8">
+                    <div className="max-w-4xl mx-auto">
+                        
+                        <header className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                            <div className="flex flex-col">
+                                <div className="flex items-center gap-2 mb-1">
+                                    <Icon name="dumbbell" size={24} className="text-blue-600" />
+                                    <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
+                                        Gymnastic Rings Workout
+                                    </h1>
+                                </div>
+                                <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">7-Day Training Plan</p>
+                            </div>
+                            
+                            <div className="flex bg-slate-100 p-1 rounded-full border border-slate-200 self-start md:self-auto">
+                                {Object.keys(levels).map((l) => (
+                                    <button
+                                        key={l}
+                                        onClick={() => setLevel(l)}
+                                        className={`px-4 py-1.5 rounded-full text-[11px] font-bold transition-all ${
+                                            level === l ? 'bg-slate-900 text-white shadow-md' : 'text-slate-500 hover:text-slate-700'
+                                        }`}
+                                    >
+                                        {l}
+                                    </button>
+                                ))}
+                            </div>
+                        </header>
+
+                        <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-8">
+                            {schedule.map((day) => (
+                                <button
+                                    key={day}
+                                    onClick={() => setActiveDay(day)}
+                                    className={`px-5 py-1.5 rounded-full text-sm font-medium border transition-all ${
+                                        activeDay === day 
+                                            ? 'bg-slate-900 text-white border-slate-900 shadow-sm' 
+                                            : 'bg-white text-slate-500 border-slate-200 hover:border-slate-300'
+                                    }`}
+                                >
+                                    {day}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="bg-[#121b2b] rounded-[32px] overflow-hidden shadow-2xl">
+                            <div className="p-8 pb-4">
+                                <div className="flex items-center gap-3 mb-1">
+                                    <span className="text-slate-500 text-[10px] font-black uppercase tracking-[0.2em]">Daily Focus</span>
+                                </div>
+                                <div className="flex items-center gap-3 mb-4">
+                                    <h2 className="text-3xl font-bold text-white uppercase tracking-tight">{activeDay}</h2>
+                                    <span className="bg-blue-600/20 text-blue-400 px-3 py-1 rounded-md text-xs font-black tracking-widest">
+                                        {currentWorkout.type}
+                                    </span>
+                                </div>
+                                <div className="flex gap-4 items-start">
+                                    <div className="w-1 h-12 bg-blue-600 rounded-full shrink-0"></div>
+                                    <p className="text-slate-400 text-sm leading-relaxed max-w-2xl font-medium italic">
+                                        "{currentWorkout.focus}"
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="px-8 py-2 border-t border-white/5">
+                                <button 
+                                    onClick={() => setWarmupOpen(!warmupOpen)}
+                                    className="w-full flex items-center justify-between text-blue-400 py-3 group"
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <Icon name="zap" size={14} />
+                                        <span className="text-[10px] font-black uppercase tracking-widest">Warm Up Protocol</span>
+                                    </div>
+                                    <Icon name={warmupOpen ? "chevron-up" : "chevron-down"} size={14} />
+                                </button>
+                                
+                                {warmupOpen && (
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-y-2 gap-x-8 mt-2 pb-6">
+                                        {["Arm circles (10 each way)", "Scapular push-ups (10 reps)", "Shoulder dislocates with band", "Wrist rolls (30s)"].map((item, i) => (
+                                            <div key={i} className="flex items-center gap-2 text-[11px] text-slate-300">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
+                                                {item}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="bg-slate-100 p-0.5 space-y-0.5">
+                                {dayExercises.map((ex, idx) => (
+                                    <div key={idx} className="bg-white p-8 flex flex-col md:flex-row justify-between gap-6 hover:bg-slate-50 transition-colors">
+                                        <div className="flex-1">
+                                            <div className="flex items-center gap-2 mb-1">
+                                                <h3 className="text-xl font-bold text-slate-800">{ex.name}</h3>
+                                                {ex.tag && (
+                                                    <span className="text-[9px] font-black border border-slate-200 text-slate-400 px-1.5 py-0.5 rounded uppercase leading-none">
+                                                        {ex.tag}
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <p className="text-slate-500 text-[13px] leading-relaxed mb-4 max-w-xl">
+                                                {ex.description}
+                                            </p>
+                                            
+                                            <div className="flex items-center gap-2 mb-4 text-blue-600">
+                                                <Icon name="activity" size={14} />
+                                                <span className="text-[11px] font-bold">Scaling: {ex.scale}</span>
+                                            </div>
+
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {ex.categories.map(cat => (
+                                                    <span key={cat} className="bg-slate-100 text-slate-500 text-[9px] font-black px-2 py-0.5 rounded tracking-wider uppercase">
+                                                        {cat}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div className="flex flex-col md:items-end justify-center min-w-[150px] text-right space-y-4">
+                                            <div>
+                                                <span className="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Sets × Volume</span>
+                                                <p className="text-lg font-bold text-slate-800 leading-none">
+                                                    {activeDay === 'Sunday' ? '3' : levels[level].sets} × {ex.type === 'hold' ? levels[level].hold : levels[level].reps}
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <span className="flex items-center md:justify-end gap-1 text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                                                    <Icon name="clock" size={10} /> Tempo
+                                                </span>
+                                                <p className="text-sm font-bold text-slate-700 leading-none">{ex.tempo}</p>
+                                            </div>
+                                            <div>
+                                                <span className="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Rest</span>
+                                                <p className="text-sm font-bold text-slate-700 leading-none">{levels[level].rest}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="px-8 py-2 bg-[#121b2b]">
+                                <button 
+                                    onClick={() => setCooldownOpen(!cooldownOpen)}
+                                    className="w-full flex items-center justify-between text-blue-400 py-3"
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <Icon name="rotate-ccw" size={14} />
+                                        <span className="text-[10px] font-black uppercase tracking-widest">Mobility</span>
+                                    </div>
+                                    <Icon name={cooldownOpen ? "chevron-up" : "chevron-down"} size={14} />
+                                </button>
+                                
+                                {cooldownOpen && (
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-y-2 gap-x-8 mt-2 pb-6">
+                                        {["Child's pose (30s)", "Doorway stretch", "Tricep stretch"].map((item, i) => (
+                                            <div key={i} className="flex items-center gap-2 text-[11px] text-slate-300">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
+                                                {item}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
+
